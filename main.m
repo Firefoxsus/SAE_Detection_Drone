@@ -1,7 +1,7 @@
 close all;
 
 tref = 0.0005;
-SNR = 15;
+SNR = 100;
 
 [y, Fs] = audioread("drone.wav");
 
@@ -10,7 +10,7 @@ if size(y, 2) > 1
 end
 
 % Paramètres du retard
-delaySeconds = 0.0003; % Durée du retard en secondes
+delaySeconds = 0.0005; % Durée du retard en secondes
 delaySamples = round(delaySeconds * Fs); % Nombre d'échantillons
 
 % Création du vecteur retardé
@@ -28,7 +28,7 @@ y = awgn(y,SNR); %On bruite
 lagMax = c(idx);
 t=lagMax/Fs;
 
-disp("Le retard est de " + t + " secondes");
+disp("La diff de retard est de " + t + " secondes");
 if (abs(t)>tref)
     disp("Le retard est trop grand par rapport au seuil, buit trop élevé");
 else
